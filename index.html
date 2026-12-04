@@ -1,0 +1,1671 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XYELL — Next Gen Technology | The Power Trinity & R-one Plus</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090B10',
+            surface: '#121622',
+            surfaceLight: '#181E2E',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#F3D066',
+              dark: '#9E7F1E',
+            },
+            cyanx: {
+              DEFAULT: '#00F0FF',
+              dim: '#00A3B0',
+            }
+          },
+          boxShadow: {
+            'gold-glow': '0 0 25px -5px rgba(212, 175, 55, 0.35)',
+            'cyan-glow': '0 0 25px -5px rgba(0, 240, 255, 0.30)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #090B10;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    .glass-panel {
+      background: rgba(18, 22, 34, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .gold-border-glow {
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      box-shadow: 0 0 30px -10px rgba(212, 175, 55, 0.25);
+    }
+    .cyan-border-glow {
+      border: 1px solid rgba(0, 240, 255, 0.38);
+      box-shadow: 0 0 30px -10px rgba(0, 240, 255, 0.22);
+    }
+    .grid-bg {
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+    .text-gradient-gold {
+      background: linear-gradient(135deg, #FFF3C4 0%, #D4AF37 50%, #AA8219 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .text-gradient-cyan {
+      background: linear-gradient(135deg, #E0FCFF 0%, #00F0FF 55%, #008099 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090B10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232A3E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+    @keyframes pulseSlow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    .animate-pulse-slow {
+      animation: pulseSlow 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold/30 selection:text-gold-light grid-bg">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 glass-panel border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <a href="#overview" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold via-amber-500 to-cyanx p-[1.5px] shadow-gold-glow">
+            <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center">
+              <svg class="w-6 h-6 text-cyanx group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="#D4AF37"/>
+                <path d="M2 17l10 5 10-5" stroke="#00F0FF"/>
+                <path d="M2 12l10 5 10-5" stroke="#00F0FF" stroke-opacity="0.7"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-bold text-xl tracking-wider text-white">XYELL</span>
+              <span class="text-[10px] font-mono uppercase tracking-widest px-1.5 py-0.5 rounded bg-cyanx/10 text-cyanx border border-cyanx/30">R-one+</span>
+            </div>
+            <p class="text-[10px] text-slate-400 tracking-widest uppercase">Next Gen Technology</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1">
+          <a href="#overview" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">Overview</a>
+          <a href="#trinity" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">Trinity Architecture</a>
+          <a href="#dashboard" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">Smart Dashboard</a>
+          <a href="#pricing" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">Pricing &amp; UPI</a>
+          <a href="#console" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">AI &amp; DB Console</a>
+        </nav>
+
+        <!-- Right Controls: Live User Tier Badge & Quick Actions -->
+        <div class="flex items-center gap-2.5">
+          <!-- Tier Status Pill -->
+          <button onclick="openUpiModal('monthly')" id="nav-tier-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-surfaceLight border border-white/15 text-slate-200 hover:border-gold/60 transition cursor-pointer">
+            <span id="nav-tier-dot" class="w-2 h-2 rounded-full bg-cyanx animate-pulse"></span>
+            <span id="nav-tier-label">FREE EXPLORER</span>
+          </button>
+
+          <!-- Floating AI Drawer Toggle -->
+          <button onclick="toggleAiDrawer()" class="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyanx/20 to-gold/20 border border-cyanx/40 text-cyanx hover:brightness-125 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span>Core AI</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10" aria-label="Toggle Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-surface px-4 pt-2 pb-4 space-y-1">
+      <a href="#overview" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Overview</a>
+      <a href="#trinity" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Trinity Architecture</a>
+      <a href="#dashboard" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Smart Dashboard</a>
+      <a href="#pricing" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Pricing &amp; UPI</a>
+      <a href="#console" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">AI &amp; DB Console</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO & UNIFIED ARCHITECTURE SECTION -->
+    <section id="overview" class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+      <!-- Ambient Radial Glows -->
+      <div class="absolute -top-24 left-1/4 w-96 h-96 bg-cyanx/10 rounded-full blur-[120px] pointer-events-none"></div>
+      <div class="absolute top-32 right-1/4 w-96 h-96 bg-gold/10 rounded-full blur-[130px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Hero Copy -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel gold-border-glow">
+              <span class="text-xs font-mono uppercase tracking-widest text-gold font-semibold">Premium System #007</span>
+              <span class="text-slate-600">|</span>
+              <span class="text-xs font-mono text-cyanx">R-one plus Cognitive IoT Core</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
+              <span class="text-gradient-gold">THE POWER TRINITY</span><br />
+              <span class="text-white">SYSTEM BY </span>
+              <span class="text-gradient-cyan">XYELL</span>
+            </h1>
+
+            <!-- Trinity Formula Banner -->
+            <div class="glass-panel rounded-2xl p-4 sm:p-5 border border-gold/30 inline-block w-full sm:w-auto">
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3 font-mono text-xs sm:text-sm md:text-base font-semibold">
+                <span class="px-3 py-1.5 rounded-lg bg-cyanx/10 text-cyanx border border-cyanx/30">TECHNOLOGY</span>
+                <span class="text-gold">→</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/5 text-white border border-white/15">BRAND</span>
+                <span class="text-gold">→</span>
+                <span class="px-3 py-1.5 rounded-lg bg-gold/15 text-gold border border-gold/40">OWNERSHIP</span>
+                <span class="text-gold">=</span>
+                <span class="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">FREEDOM</span>
+              </div>
+            </div>
+
+            <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+              Unifying <strong class="text-white">EyeOfQ AI + Quantum Computing</strong>, <strong class="text-cyanx">R-one plus</strong> resilient ambient IoT infrastructure, and the <strong class="text-gold">GoElite Wealth Path</strong> into a single full-stack intelligent operating system.
+            </p>
+
+            <!-- Hero CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#dashboard" class="px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-gold to-amber-500 text-obsidian shadow-gold-glow hover:brightness-110 transition flex items-center gap-2">
+                <span>Launch R-one+ Command</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+              <button onclick="openUpiModal('monthly')" class="px-6 py-3.5 rounded-xl font-semibold text-sm glass-panel border border-cyanx/40 text-cyanx hover:bg-cyanx/10 transition flex items-center gap-2 cursor-pointer">
+                <span>Unlock GoElite via UPI</span>
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-cyanx/20">₹999/mo</span>
+              </button>
+            </div>
+
+            <!-- Live System Telemetry Strip -->
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/10 max-w-xl">
+              <div>
+                <p class="text-xs font-mono text-slate-400">ACTIVE R-ONE NODES</p>
+                <p id="hero-node-stat" class="font-display text-2xl font-bold text-cyanx mt-0.5">3 / 3</p>
+              </div>
+              <div>
+                <p class="text-xs font-mono text-slate-400">EYEOFQ LATENCY</p>
+                <p id="hero-latency-stat" class="font-display text-2xl font-bold text-white mt-0.5">11.4 ms</p>
+              </div>
+              <div>
+                <p class="text-xs font-mono text-slate-400">EQUITY INDEX</p>
+                <p id="hero-equity-stat" class="font-display text-2xl font-bold text-gold mt-0.5">78.4%</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Visual: Interactive Neural-Quantum Core & R-one Plus Topology -->
+          <div class="lg:col-span-5">
+            <div class="glass-panel rounded-3xl p-6 gold-border-glow relative overflow-hidden">
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                  <span class="text-xs font-mono uppercase tracking-wider text-slate-300">R-one+ Neural Mesh Live</span>
+                </div>
+                <span class="text-xs font-mono text-gold">v4.2 QUANTUM-EDGE</span>
+              </div>
+
+              <!-- Interactive SVG Neural & IoT Mesh Canvas -->
+              <div class="relative rounded-2xl bg-obsidian/90 border border-white/10 p-4 flex items-center justify-center">
+                <svg viewBox="0 0 360 280" class="w-full h-auto">
+                  <defs>
+                    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.45"/>
+                      <stop offset="60%" stop-color="#D4AF37" stop-opacity="0.18"/>
+                      <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <!-- Ambient Glow -->
+                  <circle cx="180" cy="140" r="115" fill="url(#coreGlow)"/>
+                  <!-- Orbit Rings -->
+                  <circle cx="180" cy="140" r="95" fill="none" stroke="#00F0FF" stroke-opacity="0.2" stroke-dasharray="4 4"/>
+                  <circle cx="180" cy="140" r="62" fill="none" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1.5"/>
+
+                  <!-- Connection Lines -->
+                  <g stroke="#00F0FF" stroke-opacity="0.35" stroke-width="1.2">
+                    <line x1="180" y1="140" x2="75" y2="65"/>
+                    <line x1="180" y1="140" x2="285" y2="65"/>
+                    <line x1="180" y1="140" x2="60" y2="175"/>
+                    <line x1="180" y1="140" x2="300" y2="175"/>
+                    <line x1="180" y1="140" x2="180" y2="245"/>
+                    <line x1="75" y1="65" x2="285" y2="65" stroke="#D4AF37" stroke-opacity="0.25"/>
+                  </g>
+
+                  <!-- Outer IoT & Trinity Nodes -->
+                  <g>
+                    <circle cx="75" cy="65" r="18" fill="#121622" stroke="#00F0FF" stroke-width="1.5"/>
+                    <text x="75" y="69" text-anchor="middle" fill="#00F0FF" font-size="9" font-family="JetBrains Mono">IoT-01</text>
+
+                    <circle cx="285" cy="65" r="18" fill="#121622" stroke="#00F0FF" stroke-width="1.5"/>
+                    <text x="285" y="69" text-anchor="middle" fill="#00F0FF" font-size="9" font-family="JetBrains Mono">Q-BIT</text>
+
+                    <circle cx="60" cy="175" r="18" fill="#121622" stroke="#D4AF37" stroke-width="1.5"/>
+                    <text x="60" y="179" text-anchor="middle" fill="#D4AF37" font-size="9" font-family="JetBrains Mono">BRAND</text>
+
+                    <circle cx="300" cy="175" r="18" fill="#121622" stroke="#D4AF37" stroke-width="1.5"/>
+                    <text x="300" y="179" text-anchor="middle" fill="#D4AF37" font-size="9" font-family="JetBrains Mono">EQUITY</text>
+
+                    <circle cx="180" cy="245" r="18" fill="#121622" stroke="#10B981" stroke-width="1.5"/>
+                    <text x="180" y="249" text-anchor="middle" fill="#10B981" font-size="9" font-family="JetBrains Mono">UPI-DB</text>
+                  </g>
+
+                  <!-- Central EyeOfQ Processor -->
+                  <rect x="142" y="102" width="76" height="76" rx="16" fill="#121622" stroke="#D4AF37" stroke-width="2"/>
+                  <circle cx="180" cy="140" r="22" fill="#090B10" stroke="#00F0FF" stroke-width="2"/>
+                  <circle cx="180" cy="140" r="7" fill="#00F0FF"/>
+                  <text x="180" y="92" text-anchor="middle" fill="#F8FAFC" font-size="10" font-weight="bold" font-family="Space Grotesk">EyeOfQ CORE</text>
+                </svg>
+              </div>
+
+              <!-- Quick Architecture Readout -->
+              <div class="mt-4 grid grid-cols-2 gap-3 text-xs">
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                  <span class="text-slate-400 block font-mono">AI + QUANTUM</span>
+                  <span class="text-cyanx font-semibold mt-0.5 block">Superposition Edge Engine</span>
+                </div>
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                  <span class="text-slate-400 block font-mono">OWNERSHIP MODEL</span>
+                  <span class="text-gold font-semibold mt-0.5 block">Equity Over Rented Time</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THE POWER TRINITY SYSTEM (3 PILLARS) -->
+    <section id="trinity" class="py-16 lg:py-24 border-t border-white/10 bg-surface/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="text-xs font-mono uppercase tracking-[0.25em] text-gold">Foundational Blueprint</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">The Power Trinity System</h2>
+          <p class="text-slate-400 mt-3 text-sm sm:text-base">
+            Three synchronized engines designed to compound technological leverage into personal authority and permanent asset ownership.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Pillar 1: EyeOfQ (AI + Quantum Computing) -->
+          <div class="glass-panel rounded-3xl p-7 cyan-border-glow flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyanx/15 text-cyanx border border-cyanx/30">PILLAR 01 • TECHNOLOGY</span>
+                <span class="font-mono text-xs text-slate-400">EyeOfQ</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-2">AI + Quantum Computing</h3>
+              <p class="text-xs font-mono text-cyanx uppercase tracking-wider mb-4">The Next Frontier of Intelligence</p>
+              <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                Powered by <strong class="text-white">R-one plus</strong> local-first neural nodes. Combines deterministic machine learning with quantum-inspired optimization for zero-downtime ambient automation.
+              </p>
+              <div class="grid grid-cols-2 gap-3 mb-6">
+                <div class="p-3 rounded-xl bg-obsidian/80 border border-cyanx/20">
+                  <p class="text-xs font-bold text-cyanx mb-1.5">AI POWERED</p>
+                  <ul class="text-xs text-slate-300 space-y-1">
+                    <li>• Machine Learning</li>
+                    <li>• Predictive Analytics</li>
+                    <li>• Smart Automation</li>
+                  </ul>
+                </div>
+                <div class="p-3 rounded-xl bg-obsidian/80 border border-cyanx/20">
+                  <p class="text-xs font-bold text-cyanx mb-1.5">QUANTUM READY</p>
+                  <ul class="text-xs text-slate-300 space-y-1">
+                    <li>• Qubits &amp; Superposition</li>
+                    <li>• Quantum Algorithms</li>
+                    <li>• Exponential Compute</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+              <span class="text-slate-400">Quantum Readiness</span>
+              <span class="text-cyanx font-semibold">94.8% OPTIMAL</span>
+            </div>
+          </div>
+
+          <!-- Pillar 2: Personal Branding -->
+          <div class="glass-panel rounded-3xl p-7 border border-white/15 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-white/10 text-white border border-white/20">PILLAR 02 • BRAND</span>
+                <span class="font-mono text-xs text-slate-400">THE POWER OF YOU</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white mb-2">Personal Branding Engine</h3>
+              <p class="text-xs font-mono text-gold uppercase tracking-wider mb-4">Be Seen • Be Trusted • Be Remembered</p>
+              <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                Your brand is your biggest asset. Xyell’s creator telemetry transforms technical execution into measurable market authority and high-intent community growth.
+              </p>
+              <div class="space-y-3 mb-6">
+                <div class="p-3 rounded-xl bg-obsidian/80 border border-white/10 flex items-start gap-3">
+                  <span class="text-gold font-bold font-mono text-sm">01</span>
+                  <div>
+                    <p class="text-xs font-bold text-white">TRUST — Credibility &amp; Authenticity</p>
+                    <p class="text-xs text-slate-400">Social proof that turns followers into opportunities.</p>
+                  </div>
+                </div>
+                <div class="p-3 rounded-xl bg-obsidian/80 border border-white/10 flex items-start gap-3">
+                  <span class="text-gold font-bold font-mono text-sm">02</span>
+                  <div>
+                    <p class="text-xs font-bold text-white">REPUTATION — Long-Term Perception</p>
+                    <p class="text-xs text-slate-400">Authority that opens high-leverage doors.</p>
+                  </div>
+                </div>
+                <div class="p-3 rounded-xl bg-obsidian/80 border border-white/10 flex items-start gap-3">
+                  <span class="text-gold font-bold font-mono text-sm">03</span>
+                  <div>
+                    <p class="text-xs font-bold text-white">VISIBILITY — Omnipresent Content</p>
+                    <p class="text-xs text-slate-400">Be seen consistently where your audience builds.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+              <span class="text-slate-400">Authority Multiplier</span>
+              <span class="text-white font-semibold">3.4x REACH</span>
+            </div>
+          </div>
+
+          <!-- Pillar 3: GoElite Wealth Path -->
+          <div class="glass-panel rounded-3xl p-7 gold-border-glow flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-gold/15 text-gold border border-gold/40">PILLAR 03 • OWNERSHIP</span>
+                <span class="font-mono text-xs text-gold">GoElite</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-gradient-gold mb-2">GoElite Wealth Path</h3>
+              <p class="text-xs font-mono text-gold uppercase tracking-wider mb-4">Ownership Creates Power</p>
+              <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                Own more, depend less. Transition from linear hourly labor to scalable AI, IoT, and digital equity assets that compound autonomously.
+              </p>
+              <div class="grid grid-cols-2 gap-3 mb-6">
+                <div class="p-3.5 rounded-xl bg-rose-950/25 border border-rose-500/25">
+                  <p class="text-xs font-bold text-rose-400 mb-1.5">RENT TIME</p>
+                  <p class="text-[11px] text-slate-400 mb-2">Trade Hours For Money</p>
+                  <ul class="text-xs text-rose-300/90 space-y-1">
+                    <li>✕ Limited Income</li>
+                    <li>✕ No Equity</li>
+                    <li>✕ No Freedom</li>
+                  </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-emerald-950/25 border border-gold/40">
+                  <p class="text-xs font-bold text-gold mb-1.5">OWN EQUITY</p>
+                  <p class="text-[11px] text-slate-300 mb-2">Build Assets For Freedom</p>
+                  <ul class="text-xs text-emerald-300 space-y-1">
+                    <li>✓ Unlimited Income</li>
+                    <li>✓ Autonomous Assets</li>
+                    <li>✓ Time Freedom</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-gold/20 flex items-center justify-between text-xs font-mono">
+              <span class="text-slate-400">Path Status</span>
+              <span class="text-gold font-semibold">LEGACY BUILDER</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE SMART COMMAND DASHBOARD -->
+    <section id="dashboard" class="py-16 lg:py-24 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Dashboard Header & Tier Switcher -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-cyanx"></span>
+              <span class="text-xs font-mono uppercase tracking-widest text-cyanx">R-one plus Telemetry &amp; EyeOfQ Analytics</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Smart Command Dashboard</h2>
+          </div>
+
+          <!-- Interactive Controls -->
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- View Mode Toggle -->
+            <div class="glass-panel p-1 rounded-xl flex items-center border border-white/10">
+              <button id="btn-view-free" onclick="setDashboardTierPreview('free')" class="px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition cursor-pointer bg-cyanx/20 text-cyanx border border-cyanx/30">
+                Free Tier (3 Nodes)
+              </button>
+              <button id="btn-view-pro" onclick="setDashboardTierPreview('pro')" class="px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition cursor-pointer text-slate-400 hover:text-gold">
+                GoElite Pro (Unlimited)
+              </button>
+            </div>
+
+            <!-- Run Predictive Diagnostics Button -->
+            <button onclick="runDiagnostics()" id="diag-btn" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-surfaceLight border border-cyanx/40 text-cyanx hover:bg-cyanx/15 transition flex items-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              <span>Run Predictive Diagnostics</span>
+            </button>
+
+            <!-- Provision New Node Button -->
+            <button onclick="addNewIotNode()" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-gold text-obsidian hover:brightness-110 transition flex items-center gap-1.5 cursor-pointer">
+              <span>+ Add R-one Node</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Telemetry Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+          <div class="glass-panel rounded-2xl p-5 border border-white/10">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+              <span>CONNECTED R-ONE NODES</span>
+              <span class="text-cyanx">EDGE-MESH</span>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <p id="kpi-nodes" class="font-display text-3xl font-bold text-white">3 / 3</p>
+              <span id="kpi-nodes-sub" class="text-xs font-mono text-emerald-400">100% Online</span>
+            </div>
+            <div class="w-full bg-obsidian h-1.5 rounded-full mt-3 overflow-hidden">
+              <div id="bar-nodes" class="bg-cyanx h-full rounded-full transition-all duration-500" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5 border border-white/10">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+              <span>EYEOFQ AI LATENCY</span>
+              <span class="text-cyanx">NEURAL-CORE</span>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <p id="kpi-latency" class="font-display text-3xl font-bold text-cyanx">11.4 ms</p>
+              <span class="text-xs font-mono text-emerald-400">-2.1 ms delta</span>
+            </div>
+            <div class="w-full bg-obsidian h-1.5 rounded-full mt-3 overflow-hidden">
+              <div id="bar-latency" class="bg-gradient-to-r from-cyanx to-emerald-400 h-full rounded-full transition-all duration-500" style="width: 88%"></div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5 border border-white/10">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+              <span>QUANTUM READINESS</span>
+              <span class="text-gold">QUBIT-SIM</span>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <p id="kpi-quantum" class="font-display text-3xl font-bold text-white">94.8%</p>
+              <span id="kpi-quantum-badge" class="text-xs font-mono text-gold">Standard Coherent</span>
+            </div>
+            <div class="w-full bg-obsidian h-1.5 rounded-full mt-3 overflow-hidden">
+              <div id="bar-quantum" class="bg-gold h-full rounded-full transition-all duration-500" style="width: 94.8%"></div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-5 border border-white/10">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+              <span>BRAND &amp; EQUITY SCORE</span>
+              <span class="text-gold">TRINITY-IDX</span>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <p id="kpi-brand" class="font-display text-3xl font-bold text-gradient-gold">842 pts</p>
+              <span class="text-xs font-mono text-emerald-400">+18.4% MoM</span>
+            </div>
+            <div class="w-full bg-obsidian h-1.5 rounded-full mt-3 overflow-hidden">
+              <div id="bar-brand" class="bg-gradient-to-r from-gold to-amber-300 h-full rounded-full transition-all duration-500" style="width: 84%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Dashboard Grid: Left = Live Telemetry Canvas + Nodes | Right = GoElite Quantum & Equity Panel -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left 7 Cols: Live Telemetry Waveform & Interactive R-one Plus Node Matrix -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Real-time Canvas Telemetry Chart -->
+            <div class="glass-panel rounded-3xl p-6 border border-white/10">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="font-display text-lg font-bold text-white">EyeOfQ Neural &amp; Quantum Throughput</h3>
+                  <p class="text-xs text-slate-400">Live edge-inference &amp; ambient IoT packet telemetry (Hz / Q-ops)</p>
+                </div>
+                <div class="flex items-center gap-4 text-xs font-mono">
+                  <span class="flex items-center gap-1.5 text-cyanx"><span class="w-2.5 h-2.5 rounded-full bg-cyanx"></span>Neural Edge</span>
+                  <span class="flex items-center gap-1.5 text-gold"><span class="w-2.5 h-2.5 rounded-full bg-gold"></span>Quantum Qubits</span>
+                </div>
+              </div>
+              <div class="w-full h-52 bg-obsidian/90 rounded-2xl border border-white/10 p-2 relative">
+                <canvas id="telemetry-canvas" class="w-full h-full block"></canvas>
+              </div>
+            </div>
+
+            <!-- Interactive R-one Plus IoT Nodes List -->
+            <div class="glass-panel rounded-3xl p-6 border border-white/10">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="font-display text-lg font-bold text-white">R-one plus Active IoT Infrastructure</h3>
+                  <p class="text-xs text-slate-400">Toggle local edge nodes; state persists directly to Xyell Database</p>
+                </div>
+                <span id="node-limit-pill" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 border border-white/10">
+                  Free Limit: 3 Nodes
+                </span>
+              </div>
+              <div id="nodes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Populated dynamically by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: GoElite Pro Quantum & Equity Asset Tracker -->
+          <div class="lg:col-span-5 space-y-6">
+            <div id="pro-analytics-card" class="glass-panel rounded-3xl p-6 gold-border-glow relative overflow-hidden">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <span class="text-[11px] font-mono uppercase tracking-widest text-gold">GoElite Pro Module</span>
+                  <h3 class="font-display text-xl font-bold text-white mt-0.5">Quantum &amp; Equity Asset Vault</h3>
+                </div>
+                <span id="pro-lock-badge" class="px-2.5 py-1 rounded-lg text-xs font-mono bg-amber-500/20 text-gold border border-gold/40">
+                  PREVIEW LOCKED
+                </span>
+              </div>
+
+              <!-- Lock Overlay if Free User -->
+              <div id="pro-lock-overlay" class="mt-2 rounded-2xl bg-obsidian/95 border border-gold/30 p-6 text-center space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/40 text-gold flex items-center justify-center mx-auto">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                </div>
+                <h4 class="font-display text-lg font-bold text-white">Unlock Unlimited Nodes &amp; Quantum Compute</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  Free Explorer accounts are capped at 3 R-one plus nodes and standard inference. Upgrade to <strong class="text-gold">GoElite Pro</strong> via instant Indian UPI to unlock unlimited nodes, Qubit superposition workloads, and the Equity Asset Tracker.
+                </p>
+                <button onclick="openUpiModal('monthly')" class="w-full py-3 rounded-xl font-semibold text-xs bg-gradient-to-r from-gold to-amber-500 text-obsidian shadow-gold-glow hover:brightness-110 transition cursor-pointer">
+                  Upgrade to GoElite Pro — ₹999/mo via UPI
+                </button>
+              </div>
+
+              <!-- Unlocked GoElite Content -->
+              <div id="pro-unlocked-content" class="hidden space-y-4">
+                <div class="p-4 rounded-2xl bg-obsidian/80 border border-gold/25">
+                  <div class="flex justify-between items-center text-xs font-mono mb-2">
+                    <span class="text-slate-400">QUANTUM QUBIT CLUSTER</span>
+                    <span class="text-cyanx">128 QUBITS ACTIVE</span>
+                  </div>
+                  <p class="font-display text-2xl font-bold text-white">4.82 TFLOPS <span class="text-xs font-mono text-emerald-400">Exponential</span></p>
+                  <p class="text-xs text-slate-400 mt-1">Zero-latency predictive routing enabled across all R-one plus nodes.</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-obsidian/80 border border-gold/25">
+                  <div class="flex justify-between items-center text-xs font-mono mb-2">
+                    <span class="text-slate-400">DIGITAL &amp; AI EQUITY PORTFOLIO</span>
+                    <span class="text-gold">OWNERSHIP = FREEDOM</span>
+                  </div>
+                  <div class="space-y-2.5 mt-3">
+                    <div class="flex justify-between text-xs">
+                      <span class="text-slate-300">Autonomous IoT Grid License</span>
+                      <span class="font-mono text-emerald-400">₹1,45,000 Val</span>
+                    </div>
+                    <div class="flex justify-between text-xs">
+                      <span class="text-slate-300">EyeOfQ Fine-Tuned Model IP</span>
+                      <span class="font-mono text-emerald-400">₹2,10,000 Val</span>
+                    </div>
+                    <div class="flex justify-between text-xs">
+                      <span class="text-slate-300">Xyell Brand Authority Index</span>
+                      <span class="font-mono text-gold">Top 2% Creator</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Predictive Diagnostics Terminal Log -->
+            <div class="glass-panel rounded-3xl p-6 border border-white/10">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-mono uppercase tracking-wider text-cyanx">Diagnostic Event Stream</span>
+                <span class="text-[11px] font-mono text-slate-500">AUTO-SYNC</span>
+              </div>
+              <div id="diagnostic-log" class="bg-obsidian rounded-xl p-3.5 font-mono text-xs text-slate-300 space-y-1.5 max-h-44 overflow-y-auto border border-white/5">
+                <div class="text-emerald-400">[SYS] R-one plus local mesh initialized (3 nodes online).</div>
+                <div class="text-cyanx">[EyeOfQ] Edge neural weights verified — 11.4ms latency.</div>
+                <div class="text-gold">[TRINITY] Brand &amp; Ownership telemetry synchronized.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TIERED FREE & PAID SUBSCRIPTION WITH LIVE UPI PAYMENT FLOW -->
+    <section id="pricing" class="py-16 lg:py-24 border-t border-white/10 bg-surface/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-mono uppercase tracking-[0.25em] text-cyanx">Transparent Ownership Plans</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Choose Your Xyell Tier</h2>
+          <p class="text-slate-400 mt-3 text-sm sm:text-base">
+            Start free with core cognitive IoT tools or upgrade instantaneously via <strong class="text-white">Indian UPI</strong> (GPay, PhonePe, Paytm, BHIM) to unlock unlimited GoElite infrastructure.
+          </p>
+
+          <!-- Billing Cycle Toggle -->
+          <div class="inline-flex items-center gap-2 p-1.5 rounded-2xl glass-panel border border-white/10 mt-6">
+            <button id="bill-monthly-btn" onclick="setBillingCycle('monthly')" class="px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-gold text-obsidian transition cursor-pointer">
+              Monthly (₹999/mo)
+            </button>
+            <button id="bill-yearly-btn" onclick="setBillingCycle('yearly')" class="px-4 py-2 rounded-xl text-xs font-mono font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+              Annual (₹4,999/yr • Save 58%)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <!-- Free Tier Card -->
+          <div class="glass-panel rounded-3xl p-8 border border-white/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-white/10 text-slate-200">STARTER</span>
+                <span id="free-plan-status" class="text-xs font-mono text-cyanx">CURRENT PLAN</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-white">Free Explorer</h3>
+              <p class="text-sm text-slate-400 mt-1">Essential ambient IoT &amp; AI assistant for early builders.</p>
+              <div class="my-6 flex items-baseline gap-2">
+                <span class="font-display text-5xl font-bold text-white">₹0</span>
+                <span class="text-sm font-mono text-slate-400">/ forever</span>
+              </div>
+              <ul class="space-y-3.5 text-sm text-slate-300 mb-8">
+                <li class="flex items-center gap-3">
+                  <span class="text-cyanx font-bold">✓</span>
+                  <span>Starter R-one plus IoT Dashboard</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="text-cyanx font-bold">✓</span>
+                  <span>Up to <strong>3 Active Edge Nodes</strong></span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="text-cyanx font-bold">✓</span>
+                  <span>Xyell Core AI Chatbot (Standard Context)</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="text-cyanx font-bold">✓</span>
+                  <span>Power Trinity Blueprint &amp; Community Access</span>
+                </li>
+                <li class="flex items-center gap-3 text-slate-500">
+                  <span>✕</span>
+                  <span>EyeOfQ Quantum Compute Engine</span>
+                </li>
+              </ul>
+            </div>
+            <button onclick="activateFreeTier()" id="btn-select-free" class="w-full py-3.5 rounded-xl font-semibold text-sm bg-white/10 text-white border border-white/15 hover:bg-white/15 transition cursor-pointer">
+              Active on Free Explorer
+            </button>
+          </div>
+
+          <!-- Paid GoElite Pro Tier Card -->
+          <div class="glass-panel rounded-3xl p-8 gold-border-glow relative flex flex-col justify-between">
+            <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full text-[11px] font-mono font-bold bg-gradient-to-r from-gold to-amber-400 text-obsidian shadow-gold-glow">
+              RECOMMENDED • GOELITE
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-gold/15 text-gold border border-gold/40">OWNERSHIP TIER</span>
+                <span id="pro-plan-status" class="text-xs font-mono text-gold">INSTANT UPI UNLOCK</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-gradient-gold">GoElite Pro</h3>
+              <p class="text-sm text-slate-300 mt-1">Full EyeOfQ Quantum + AI stack, unlimited nodes &amp; equity tools.</p>
+              <div class="my-6 flex items-baseline gap-2">
+                <span id="pro-price-display" class="font-display text-5xl font-bold text-white">₹999</span>
+                <span id="pro-period-display" class="text-sm font-mono text-slate-400">/ month (incl. GST)</span>
+              </div>
+              <ul class="space-y-3.5 text-sm text-slate-200 mb-8">
+                <li class="flex items-center gap-3">
+                  <span class="text-gold font-bold">✓</span>
+                  <span><strong>Unlimited R-one plus</strong> Cognitive IoT Nodes</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="text-gold font-bold">✓</span>
+                  <span><strong>EyeOfQ Quantum Compute Engine</strong> (128 Qubit Sim)</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="text-gold font-bold">✓</span>
+                  <span>Full Live Database API &amp; Webhook Export</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="text-gold font-bold">✓</span>
+                  <span>GoElite Wealth Path &amp; Digital Equity Vault</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="text-gold font-bold">✓</span>
+                  <span>Priority Autonomous Predictive Automation</span>
+                </li>
+              </ul>
+            </div>
+            <button onclick="openUpiModal()" id="btn-upgrade-upi" class="w-full py-4 rounded-xl font-bold text-sm bg-gradient-to-r from-gold via-amber-400 to-gold text-obsidian shadow-gold-glow hover:brightness-110 transition flex items-center justify-center gap-2 cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+              <span id="btn-upgrade-upi-text">Upgrade with UPI — ₹999</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EMBEDDED AI & LIVE DATABASE INSPECTOR CONSOLE -->
+    <section id="console" class="py-16 lg:py-24 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-[0.25em] text-cyanx">Full-Stack State &amp; Gemini Intelligence</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Xyell Core AI &amp; Live Database Console</h2>
+            <p class="text-slate-400 text-sm mt-2 max-w-2xl">
+              Ask <strong class="text-cyanx">Xyell Core AI</strong> to analyze your active IoT nodes, audit your UPI billing ledger, or generate Power Trinity growth strategies—grounded directly in your live database state.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="resetDatabaseState()" class="px-3.5 py-2 rounded-xl text-xs font-mono bg-white/5 border border-white/10 text-slate-300 hover:text-rose-400 hover:border-rose-500/40 transition cursor-pointer">
+              Reset Demo DB
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left 6 Cols: Embedded Xyell Core AI Chatbot -->
+          <div class="lg:col-span-6 glass-panel rounded-3xl border border-cyanx/35 flex flex-col h-[580px] overflow-hidden">
+            <!-- Chat Header -->
+            <div class="p-4 border-b border-white/10 bg-obsidian/60 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-cyanx/15 border border-cyanx/40 flex items-center justify-center text-cyanx font-mono font-bold text-sm">
+                  AI
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-white text-sm flex items-center gap-2">
+                    <span>Xyell Core AI</span>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">DB-CONNECTED</span>
+                  </h3>
+                  <p class="text-[11px] text-slate-400 font-mono">Context-Aware • Gemini Intelligence Engine</p>
+                </div>
+              </div>
+              <button onclick="clearChatHistory()" class="text-xs font-mono text-slate-400 hover:text-white transition cursor-pointer">Clear</button>
+            </div>
+
+            <!-- Quick Prompt Chips -->
+            <div class="px-4 py-2.5 bg-surfaceLight/50 border-b border-white/5 flex gap-2 overflow-x-auto">
+              <button onclick="sendQuickPrompt('Analyze my current R-one plus IoT nodes and latency metrics.')" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-mono bg-cyanx/10 text-cyanx border border-cyanx/25 hover:bg-cyanx/20 transition cursor-pointer">
+                Analyze My IoT Nodes
+              </button>
+              <button onclick="sendQuickPrompt('Check my current subscription tier and UPI transaction history.')" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-mono bg-gold/10 text-gold border border-gold/25 hover:bg-gold/20 transition cursor-pointer">
+                Audit Billing &amp; UPI
+              </button>
+              <button onclick="sendQuickPrompt('Build a 3-step Power Trinity action plan for my brand and equity.')" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-mono bg-white/5 text-slate-200 border border-white/15 hover:bg-white/10 transition cursor-pointer">
+                Trinity Strategy
+              </button>
+            </div>
+
+            <!-- Messages Feed -->
+            <div id="embedded-chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4">
+              <!-- Rendered via JS -->
+            </div>
+
+            <!-- Chat Input Form -->
+            <form onsubmit="handleChatSubmit(event, 'embedded')" class="p-3.5 border-t border-white/10 bg-obsidian/80 flex items-center gap-2">
+              <input id="embedded-chat-input" type="text" placeholder="Ask Xyell Core AI about nodes, UPI orders, or strategy..." class="flex-1 bg-surface border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyanx" required />
+              <button type="submit" id="embedded-chat-submit" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyanx to-teal-400 text-obsidian font-semibold text-sm hover:brightness-110 transition cursor-pointer">
+                Send
+              </button>
+            </form>
+          </div>
+
+          <!-- Right 6 Cols: Live Database & API Inspector -->
+          <div class="lg:col-span-6 glass-panel rounded-3xl border border-gold/30 flex flex-col h-[580px] overflow-hidden">
+            <div class="p-4 border-b border-white/10 bg-obsidian/60 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-gold animate-pulse"></span>
+                <h3 class="font-display font-bold text-white text-sm">Live Database &amp; API Inspector</h3>
+              </div>
+              <!-- Collection Tabs -->
+              <div class="flex items-center gap-1 bg-obsidian p-1 rounded-xl border border-white/10 text-[11px] font-mono">
+                <button onclick="switchDbTab('users')" id="db-tab-users" class="px-2.5 py-1 rounded-lg bg-gold text-obsidian font-semibold cursor-pointer">users</button>
+                <button onclick="switchDbTab('transactions')" id="db-tab-transactions" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white cursor-pointer">upi_orders</button>
+                <button onclick="switchDbTab('nodes')" id="db-tab-nodes" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white cursor-pointer">iot_nodes</button>
+                <button onclick="switchDbTab('json')" id="db-tab-json" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white cursor-pointer">RAW JSON</button>
+              </div>
+            </div>
+
+            <!-- Live API Endpoint Bar -->
+            <div class="px-4 py-2 bg-obsidian border-b border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span id="db-endpoint-label">GET /api/v1/xyell/users/usr_007</span>
+              <span class="text-emerald-400">200 OK • REAL-TIME SYNC</span>
+            </div>
+
+            <!-- Dynamic Table / JSON Viewport -->
+            <div id="db-inspector-body" class="flex-1 p-4 overflow-auto font-mono text-xs">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-obsidian py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-display font-bold text-lg text-white">XYELL</span>
+        <span class="text-xs font-mono text-gold">THE POWER TRINITY SYSTEM #007</span>
+      </div>
+      <p class="text-xs text-slate-500 font-mono text-center sm:text-right">
+        Technology → Brand → Ownership = Freedom • R-one plus &amp; EyeOfQ Architecture
+      </p>
+    </div>
+  </footer>
+
+  <!-- FLOATING AI CHATBOT DRAWER -->
+  <div id="floating-ai-drawer" class="fixed bottom-20 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-96 glass-panel rounded-3xl border border-cyanx/40 shadow-2xl hidden flex-col overflow-hidden" style="height: 480px;">
+    <div class="p-3.5 bg-obsidian/90 border-b border-white/10 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-cyanx animate-ping"></span>
+        <span class="font-display font-bold text-sm text-white">Xyell Core AI Assistant</span>
+      </div>
+      <button onclick="toggleAiDrawer()" class="p-1 rounded-lg text-slate-400 hover:text-white cursor-pointer" aria-label="Close AI Drawer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="drawer-chat-messages" class="flex-1 p-3.5 overflow-y-auto space-y-3 text-sm"></div>
+    <form onsubmit="handleChatSubmit(event, 'drawer')" class="p-3 bg-obsidian/90 border-t border-white/10 flex gap-2">
+      <input id="drawer-chat-input" type="text" placeholder="Ask Core AI..." class="flex-1 bg-surface border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyanx" required />
+      <button type="submit" class="px-3.5 py-2 rounded-xl bg-cyanx text-obsidian font-bold text-xs cursor-pointer">Ask</button>
+    </form>
+  </div>
+
+  <!-- Floating Action Button (Bottom Right) -->
+  <button onclick="toggleAiDrawer()" class="fixed bottom-5 right-5 z-40 w-13 h-13 p-3.5 rounded-2xl bg-gradient-to-br from-cyanx to-teal-500 text-obsidian shadow-cyan-glow hover:scale-105 transition flex items-center justify-center cursor-pointer" aria-label="Open Xyell Core AI">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+  </button>
+
+  <!-- INDIAN UPI CHECKOUT MODAL -->
+  <div id="upi-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl max-w-md w-full border border-gold/50 shadow-2xl overflow-hidden animate-fadeIn">
+      <!-- Modal Header -->
+      <div class="p-5 bg-obsidian/90 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-gold">XYELL SECURE PAYMENT GATEWAY</span>
+          <h3 class="font-display text-lg font-bold text-white">GoElite Pro — UPI Checkout</h3>
+        </div>
+        <button onclick="closeUpiModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 space-y-5">
+        <!-- Plan Summary Box -->
+        <div class="p-3.5 rounded-2xl bg-obsidian/80 border border-gold/30 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-mono text-slate-400">SELECTED PLAN</p>
+            <p id="modal-plan-name" class="font-display font-bold text-white text-sm">GoElite Pro (Monthly)</p>
+          </div>
+          <div class="text-right">
+            <p class="text-xs font-mono text-slate-400">AMOUNT PAYABLE</p>
+            <p id="modal-plan-amount" class="font-display font-bold text-xl text-gold">₹999.00</p>
+          </div>
+        </div>
+
+        <!-- Dynamic QR Code Preview & UPI Intent -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center bg-obsidian/60 p-4 rounded-2xl border border-white/10">
+          <!-- Crisp SVG Dynamic UPI QR Code -->
+          <div class="bg-white p-2.5 rounded-xl mx-auto shadow-inner">
+            <svg id="upi-qr-svg" viewBox="0 0 120 120" class="w-28 h-28">
+              <!-- Stylized deterministic QR matrix -->
+              <rect width="120" height="120" fill="#FFFFFF"/>
+              <!-- Finder Patterns -->
+              <rect x="8" y="8" width="28" height="28" fill="none" stroke="#090B10" stroke-width="4"/>
+              <rect x="14" y="14" width="16" height="16" fill="#090B10"/>
+              <rect x="84" y="8" width="28" height="28" fill="none" stroke="#090B10" stroke-width="4"/>
+              <rect x="90" y="14" width="16" height="16" fill="#090B10"/>
+              <rect x="8" y="84" width="28" height="28" fill="none" stroke="#090B10" stroke-width="4"/>
+              <rect x="14" y="90" width="16" height="16" fill="#090B10"/>
+              <!-- Data Modules -->
+              <g fill="#090B10">
+                <rect x="44" y="10" width="6" height="6"/><rect x="56" y="10" width="6" height="6"/><rect x="68" y="16" width="6" height="6"/>
+                <rect x="44" y="24" width="12" height="6"/><rect x="64" y="28" width="8" height="6"/><rect x="10" y="44" width="6" height="12"/>
+                <rect x="22" y="48" width="10" height="6"/><rect x="44" y="44" width="32" height="32" rx="6" fill="#D4AF37"/>
+                <text x="60" y="63" text-anchor="middle" fill="#090B10" font-size="10" font-weight="bold" font-family="Space Grotesk">UPI</text>
+                <rect x="84" y="44" width="8" height="12"/><rect x="100" y="48" width="10" height="6"/><rect x="84" y="64" width="12" height="8"/>
+                <rect x="44" y="84" width="6" height="12"/><rect x="56" y="90" width="12" height="6"/><rect x="74" y="84" width="8" height="14"/>
+                <rect x="90" y="90" width="16" height="6"/><rect x="88" y="104" width="22" height="6"/><rect x="48" y="104" width="18" height="6"/>
+              </g>
+            </svg>
+          </div>
+          <div class="space-y-2 text-center sm:text-left">
+            <p class="text-xs font-semibold text-white">Scan with any UPI App</p>
+            <p class="text-[11px] text-slate-400">Merchant VPA: <span class="font-mono text-cyanx">xyell.pay@okicici</span></p>
+            <div class="flex flex-wrap justify-center sm:justify-start gap-1.5 pt-1">
+              <button type="button" onclick="quickFillUpi('founder@okicici', 'GPay')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/10 hover:bg-cyanx/20 text-white border border-white/15 cursor-pointer">GPay</button>
+              <button type="button" onclick="quickFillUpi('founder@ybl', 'PhonePe')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/10 hover:bg-purple-500/20 text-white border border-white/15 cursor-pointer">PhonePe</button>
+              <button type="button" onclick="quickFillUpi('founder@paytm', 'Paytm')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/10 hover:bg-sky-500/20 text-white border border-white/15 cursor-pointer">Paytm</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enter UPI ID Form -->
+        <form onsubmit="processUpiPayment(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-mono text-slate-300 mb-1.5">ENTER YOUR UPI ID / VPA</label>
+            <input id="upi-id-input" type="text" placeholder="e.g. yourname@okicici or 9876543210@ybl" class="w-full bg-obsidian border border-white/20 rounded-xl px-4 py-3 text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-gold" required />
+          </div>
+
+          <button type="submit" id="upi-pay-submit-btn" class="w-full py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-gold to-amber-400 text-obsidian shadow-gold-glow hover:brightness-110 transition flex items-center justify-center gap-2 cursor-pointer">
+            <span id="upi-pay-btn-label">Verify &amp; Pay ₹999 via UPI</span>
+          </button>
+        </form>
+
+        <p class="text-[11px] text-center text-slate-500 font-mono">
+          256-bit Encrypted NPCI UPI Intent • Instant Database Provisioning
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION LOGIC & REACTIVE DATABASE ENGINE -->
+  <script>
+    // =========================================================================
+    // 1. IN-MEMORY & LOCALSTORAGE REACTIVE FULL-STACK DATABASE STATE
+    // =========================================================================
+    const DB_STORAGE_KEY = 'xyell_power_trinity_db_v1';
+
+    const defaultDatabaseState = {
+      user: {
+        id: 'usr_xyell_007',
+        name: 'Xyell Architect',
+        handle: '@xyell_core',
+        tier: 'free', // 'free' | 'pro'
+        billingCycle: 'monthly',
+        quantumEnabled: false,
+        equityValuationINR: 45000,
+        brandScore: 842
+      },
+      nodes: [
+        { id: 'RN-01', name: 'R-one Home Core Hub', zone: 'Edge Gateway', status: 'online', load: '24%', latency: '9.8ms' },
+        { id: 'RN-02', name: 'EyeOfQ Neural Sensor', zone: 'Ambient Vision', status: 'online', load: '41%', latency: '11.2ms' },
+        { id: 'RN-03', name: 'Grid Power Sentinel', zone: 'Utility Failover', status: 'online', load: '18%', latency: '13.1ms' }
+      ],
+      transactions: [
+        {
+          txId: 'TXN_XY_9001',
+          upiRef: '433910294811',
+          vpa: 'system@okicici',
+          plan: 'Free Explorer Activation',
+          amountINR: 0,
+          status: 'VERIFIED',
+          timestamp: '2026-12-01 09:30 IST'
+        }
+      ],
+      chatHistory: [
+        {
+          role: 'ai',
+          text: 'Welcome to Xyell Core AI. I am connected to your live R-one plus IoT mesh and database ledger. Ask me to analyze your active nodes, audit your UPI subscription status, or craft a Power Trinity growth strategy.',
+          time: 'Just now'
+        }
+      ]
+    };
+
+    let dbState = loadDatabase();
+    let activeDbTab = 'users';
+    let selectedBillingCycle = 'monthly';
+    let dashboardPreviewMode = 'free';
+
+    function loadDatabase() {
+      try {
+        const saved = localStorage.getItem(DB_STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        console.warn('Storage fallback active');
+      }
+      return JSON.parse(JSON.stringify(defaultDatabaseState));
+    }
+
+    function saveDatabase() {
+      try {
+        localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(dbState));
+      } catch (e) {
+        // Ignore storage quota errors in restricted sandboxes
+      }
+      renderAllViews();
+    }
+
+    function resetDatabaseState() {
+      dbState = JSON.parse(JSON.stringify(defaultDatabaseState));
+      dashboardPreviewMode = 'free';
+      saveDatabase();
+      showToast('Database reset to initial Free Explorer state.', 'info');
+    }
+
+    // =========================================================================
+    // 2. TOAST NOTIFICATION SYSTEM (NO ALERT() USED)
+    // =========================================================================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderClass = type === 'gold' ? 'border-gold text-gold' : type === 'error' ? 'border-rose-500 text-rose-300' : 'border-cyanx text-cyanx';
+      toast.className = `pointer-events-auto glass-panel border ${borderClass} px-4 py-3 rounded-2xl shadow-xl text-xs font-mono flex items-center justify-between gap-3 transition-all duration-300`;
+      toast.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white">✕</button>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // =========================================================================
+    // 3. DASHBOARD & NODE MANAGEMENT LOGIC
+    // =========================================================================
+    function setDashboardTierPreview(mode) {
+      if (mode === 'pro' && dbState.user.tier !== 'pro') {
+        showToast('Previewing GoElite Pro layout — upgrade via UPI to unlock live compute.', 'gold');
+      }
+      dashboardPreviewMode = mode;
+      renderDashboard();
+    }
+
+    function toggleNodeStatus(nodeId) {
+      const node = dbState.nodes.find(n => n.id === nodeId);
+      if (!node) return;
+      node.status = node.status === 'online' ? 'standby' : 'online';
+      appendDiagnosticLog(`[NODE] ${node.id} (${node.name}) switched to ${node.status.toUpperCase()}.`, node.status === 'online' ? 'text-emerald-400' : 'text-amber-400');
+      saveDatabase();
+    }
+
+    function addNewIotNode() {
+      const isPro = dbState.user.tier === 'pro';
+      if (!isPro && dbState.nodes.length >= 3) {
+        showToast('Free Explorer limit (3 nodes) reached! Upgrade to GoElite Pro via UPI.', 'gold');
+        openUpiModal('monthly');
+        return;
+      }
+      const nextNum = String(dbState.nodes.length + 1).padStart(2, '0');
+      const templates = [
+        { name: 'Quantum Relay Bridge', zone: 'Qubit Mesh' },
+        { name: 'Autonomous Energy Core', zone: 'Solar Microgrid' },
+        { name: 'Biometric Vault Guard', zone: 'Zero-Trust Perimeter' },
+        { name: 'Neural Audio Matrix', zone: 'Ambient Voice' }
+      ];
+      const tpl = templates[dbState.nodes.length % templates.length];
+      dbState.nodes.push({
+        id: `RN-${nextNum}`,
+        name: tpl.name,
+        zone: tpl.zone,
+        status: 'online',
+        load: `${Math.floor(15 + Math.random() * 25)}%`,
+        latency: `${(7.5 + Math.random() * 4).toFixed(1)}ms`
+      });
+      appendDiagnosticLog(`[PROVISION] New node RN-${nextNum} (${tpl.name}) registered in DB.`, 'text-cyanx');
+      showToast(`Provisioned R-one plus node RN-${nextNum}!`, 'success');
+      saveDatabase();
+    }
+
+    function runDiagnostics() {
+      const btn = document.getElementById('diag-btn');
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+      appendDiagnosticLog('[DIAG] Running EyeOfQ predictive telemetry sweep...', 'text-cyanx');
+
+      setTimeout(() => {
+        const newLatency = (8.2 + Math.random() * 3.8).toFixed(1);
+        document.getElementById('kpi-latency').textContent = `${newLatency} ms`;
+        document.getElementById('hero-latency-stat').textContent = `${newLatency} ms`;
+        appendDiagnosticLog(`[OK] Sweep complete. Avg inference latency: ${newLatency}ms. Zero packet loss.`, 'text-emerald-400');
+        showToast(`Predictive diagnostics complete (${newLatency}ms latency).`, 'success');
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+      }, 650);
+    }
+
+    function appendDiagnosticLog(msg, colorClass = 'text-slate-300') {
+      const logEl = document.getElementById('diagnostic-log');
+      if (!logEl) return;
+      const line = document.createElement('div');
+      line.className = colorClass;
+      line.textContent = msg;
+      logEl.prepend(line);
+    }
+
+    // =========================================================================
+    // 4. REAL-TIME CANVAS TELEMETRY WAVEFORM
+    // =========================================================================
+    let waveOffset = 0;
+    function initTelemetryCanvas() {
+      const canvas = document.getElementById('telemetry-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width - 16;
+        canvas.height = rect.height - 16;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      function drawFrame() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle horizontal grid lines
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+        ctx.lineWidth = 1;
+        for (let y = 25; y < h; y += 35) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        // Cyan Neural Edge Wave
+        ctx.beginPath();
+        ctx.strokeStyle = '#00F0FF';
+        ctx.lineWidth = 2.2;
+        for (let x = 0; x < w; x++) {
+          const y = h * 0.48 + Math.sin((x + waveOffset) * 0.025) * 24 + Math.cos((x - waveOffset) * 0.06) * 8;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Gold Quantum Qubit Wave
+        ctx.beginPath();
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 2;
+        for (let x = 0; x < w; x++) {
+          const amp = dbState.user.tier === 'pro' ? 32 : 14;
+          const y = h * 0.54 + Math.cos((x + waveOffset * 1.4) * 0.02) * amp;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        waveOffset += 1.6;
+        requestAnimationFrame(drawFrame);
+      }
+      drawFrame();
+    }
+
+    // =========================================================================
+    // 5. SUBSCRIPTION & LIVE INDIAN UPI PAYMENT ENGINE
+    // =========================================================================
+    function setBillingCycle(cycle) {
+      selectedBillingCycle = cycle;
+      const mBtn = document.getElementById('bill-monthly-btn');
+      const yBtn = document.getElementById('bill-yearly-btn');
+      const priceEl = document.getElementById('pro-price-display');
+      const periodEl = document.getElementById('pro-period-display');
+      const upiBtnText = document.getElementById('btn-upgrade-upi-text');
+
+      if (cycle === 'monthly') {
+        mBtn.className = 'px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-gold text-obsidian transition cursor-pointer';
+        yBtn.className = 'px-4 py-2 rounded-xl text-xs font-mono font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+        priceEl.textContent = '₹999';
+        periodEl.textContent = '/ month (incl. GST)';
+        if (dbState.user.tier !== 'pro') upiBtnText.textContent = 'Upgrade with UPI — ₹999';
+      } else {
+        yBtn.className = 'px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-gold text-obsidian transition cursor-pointer';
+        mBtn.className = 'px-4 py-2 rounded-xl text-xs font-mono font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+        priceEl.textContent = '₹4,999';
+        periodEl.textContent = '/ year (Save 58%)';
+        if (dbState.user.tier !== 'pro') upiBtnText.textContent = 'Upgrade with UPI — ₹4,999';
+      }
+    }
+
+    function openUpiModal(forceCycle) {
+      if (forceCycle) setBillingCycle(forceCycle);
+      const amount = selectedBillingCycle === 'monthly' ? '₹999.00' : '₹4,999.00';
+      const label = selectedBillingCycle === 'monthly' ? 'GoElite Pro (Monthly)' : 'GoElite Pro (Annual)';
+      document.getElementById('modal-plan-name').textContent = label;
+      document.getElementById('modal-plan-amount').textContent = amount;
+      document.getElementById('upi-pay-btn-label').textContent = `Verify & Pay ${amount} via UPI`;
+
+      const modal = document.getElementById('upi-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeUpiModal() {
+      const modal = document.getElementById('upi-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function quickFillUpi(vpa, appName) {
+      document.getElementById('upi-id-input').value = vpa;
+      showToast(`Selected ${appName} UPI Intent (${vpa})`, 'info');
+    }
+
+    function processUpiPayment(e) {
+      e.preventDefault();
+      const vpa = document.getElementById('upi-id-input').value.trim();
+      if (!vpa.includes('@')) {
+        showToast('Please enter a valid UPI ID (e.g. name@okicici)', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('upi-pay-submit-btn');
+      const label = document.getElementById('upi-pay-btn-label');
+      btn.disabled = true;
+      label.textContent = 'Verifying NPCI UPI Collect Request...';
+
+      setTimeout(() => {
+        const amountNum = selectedBillingCycle === 'monthly' ? 999 : 4999;
+        const planTitle = selectedBillingCycle === 'monthly' ? 'GoElite Pro (Monthly)' : 'GoElite Pro (Annual)';
+        const txId = 'TXN_XY_' + Math.floor(1000 + Math.random() * 9000);
+        const upiRef = String(Math.floor(400000000000 + Math.random() * 99999999999));
+
+        // Update User & Transaction Ledger in Database
+        dbState.user.tier = 'pro';
+        dbState.user.billingCycle = selectedBillingCycle;
+        dbState.user.quantumEnabled = true;
+        dbState.user.equityValuationINR += 355000;
+        dbState.user.brandScore = 965;
+
+        dbState.transactions.unshift({
+          txId,
+          upiRef,
+          vpa,
+          plan: planTitle,
+          amountINR: amountNum,
+          status: 'SUCCESS',
+          timestamp: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + ' IST'
+        });
+
+        dashboardPreviewMode = 'pro';
+        saveDatabase();
+
+        btn.disabled = false;
+        closeUpiModal();
+        appendDiagnosticLog(`[UPI] Verified ₹${amountNum} via ${vpa} (Ref: ${upiRef}). GoElite Pro unlocked!`, 'text-gold');
+        showToast(`Payment Verified! GoElite Pro Unlocked (Ref: ${upiRef})`, 'gold');
+      }, 1200);
+    }
+
+    function activateFreeTier() {
+      dbState.user.tier = 'free';
+      dbState.user.quantumEnabled = false;
+      dashboardPreviewMode = 'free';
+      saveDatabase();
+      showToast('Switched active session to Free Explorer tier.', 'info');
+    }
+
+    // =========================================================================
+    // 6. DATABASE-BACKED SMART AI CHATBOT ('XYELL CORE AI') + GEMINI API
+    // =========================================================================
+    function toggleAiDrawer() {
+      const drawer = document.getElementById('floating-ai-drawer');
+      if (drawer.classList.contains('hidden')) {
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+      } else {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+      }
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function clearChatHistory() {
+      dbState.chatHistory = [
+        {
+          role: 'ai',
+          text: 'Chat context cleared. I am ready to analyze your live Xyell database and R-one plus nodes.',
+          time: 'Just now'
+        }
+      ];
+      saveDatabase();
+    }
+
+    function sendQuickPrompt(promptText) {
+      document.getElementById('embedded-chat-input').value = promptText;
+      handleChatSubmit(new Event('submit'), 'embedded');
+    }
+
+    async function handleChatSubmit(e, source) {
+      e.preventDefault();
+      const inputEl = document.getElementById(`${source}-chat-input`);
+      const query = inputEl.value.trim();
+      if (!query) return;
+
+      inputEl.value = '';
+      const nowStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+      dbState.chatHistory.push({ role: 'user', text: query, time: nowStr });
+      dbState.chatHistory.push({ role: 'ai', text: 'Analyzing live Xyell database & telemetry...', time: 'Thinking...', isTyping: true });
+      saveDatabase();
+
+      const reply = await generateXyellAiResponse(query);
+
+      // Replace typing placeholder with actual response
+      dbState.chatHistory = dbState.chatHistory.filter(m => !m.isTyping);
+      dbState.chatHistory.push({
+        role: 'ai',
+        text: reply,
+        time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+      });
+      saveDatabase();
+    }
+
+    async function generateXyellAiResponse(userQuery) {
+      const systemContext = `You are Xyell Core AI, the intelligent database-connected assistant for "Xyell — Next Gen Technology", "R-one plus" Cognitive IoT, and "The Power Trinity System" (Technology -> Brand -> Ownership = Freedom).
+Current Live Database Snapshot:
+- User Tier: ${dbState.user.tier.toUpperCase()} (${dbState.user.billingCycle})
+- Quantum Compute Enabled: ${dbState.user.quantumEnabled}
+- Equity Valuation: ₹${dbState.user.equityValuationINR.toLocaleString('en-IN')}
+- Brand Score: ${dbState.user.brandScore} pts
+- Connected R-one plus Nodes (${dbState.nodes.length}): ${JSON.stringify(dbState.nodes)}
+- Recent UPI Transactions: ${JSON.stringify(dbState.transactions.slice(0, 3))}
+
+Provide a concise, high-impact, futuristic yet practical answer grounded in these exact numbers. Use bullet points where helpful.`;
+
+      const apiKey = ""; // Canvas provides key at runtime when empty
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      // Exponential backoff fetch
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: userQuery }] }],
+              systemInstruction: { parts: [{ text: systemContext }] }
+            })
+          });
+          if (response.ok) {
+            const data = await response.json();
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (text) return text;
+          }
+        } catch (err) {
+          // Retry quietly
+        }
+        if (attempt < delays.length) {
+          await new Promise(r => setTimeout(r, delays[attempt]));
+        }
+      }
+
+      // Deterministic Local Database Fallback (ensures 100% reliability even offline)
+      return buildLocalDbFallbackResponse(userQuery);
+    }
+
+    function buildLocalDbFallbackResponse(q) {
+      const lower = q.toLowerCase();
+      const onlineNodes = dbState.nodes.filter(n => n.status === 'online').length;
+      const latestTx = dbState.transactions[0];
+
+      if (lower.includes('upi') || lower.includes('bill') || lower.includes('plan') || lower.includes('tier')) {
+        return `**Database Billing Audit:**\n• **Active Tier:** ${dbState.user.tier === 'pro' ? 'GoElite Pro (Unlocked)' : 'Free Explorer (3-Node Cap)'}\n• **Latest UPI Record:** ${latestTx.plan} — ₹${latestTx.amountINR} via \`${latestTx.vpa}\` (Ref: \`${latestTx.upiRef}\`, Status: ${latestTx.status})\n• **Recommendation:** ${dbState.user.tier === 'pro' ? 'Your 128-Qubit EyeOfQ engine and unlimited node slots are active.' : 'Upgrade to GoElite Pro via UPI (₹999/mo) to unlock unlimited nodes and the Equity Asset Vault.'}`;
+      }
+      if (lower.includes('node') || lower.includes('iot') || lower.includes('latency')) {
+        return `**R-one plus Telemetry Report:**\n• **Active Nodes:** ${onlineNodes} of ${dbState.nodes.length} nodes online.\n• **Primary Mesh:** ${dbState.nodes.map(n => `${n.id} (${n.name}: ${n.status}, ${n.latency})`).join(' | ')}\n• **EyeOfQ Insight:** Local-first edge failover is healthy with sub-14ms response times.`;
+      }
+      return `**Power Trinity System Synthesis:**\n1. **Technology (EyeOfQ + R-one+):** You currently operate ${onlineNodes} live nodes on the **${dbState.user.tier.toUpperCase()}** tier.\n2. **Brand (Authority):** Your visibility score stands at **${dbState.user.brandScore} pts**.\n3. **Ownership (GoElite):** Tracked digital & AI equity is valued at **₹${dbState.user.equityValuationINR.toLocaleString('en-IN')}**—compounding toward autonomous freedom.`;
+    }
+
+    // =========================================================================
+    // 7. LIVE DATABASE INSPECTOR & FULL UI RENDERER
+    // =========================================================================
+    function switchDbTab(tab) {
+      activeDbTab = tab;
+      ['users', 'transactions', 'nodes', 'json'].forEach(t => {
+        const el = document.getElementById(`db-tab-${t}`);
+        if (t === tab) {
+          el.className = 'px-2.5 py-1 rounded-lg bg-gold text-obsidian font-semibold cursor-pointer';
+        } else {
+          el.className = 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white cursor-pointer';
+        }
+      });
+      const endpoints = {
+        users: 'GET /api/v1/xyell/users/usr_xyell_007',
+        transactions: 'GET /api/v1/xyell/upi_orders?sort=desc',
+        nodes: 'GET /api/v1/xyell/r_one_plus/nodes',
+        json: 'GET /api/v1/xyell/snapshot/full_state'
+      };
+      document.getElementById('db-endpoint-label').textContent = endpoints[tab];
+      renderDbInspector();
+    }
+
+    function renderDbInspector() {
+      const body = document.getElementById('db-inspector-body');
+      if (!body) return;
+
+      if (activeDbTab === 'json') {
+        body.innerHTML = `<pre class="text-cyanx leading-relaxed whitespace-pre-wrap">${JSON.stringify(dbState, null, 2)}</pre>`;
+        return;
+      }
+
+      if (activeDbTab === 'users') {
+        const u = dbState.user;
+        body.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="p-3 rounded-xl bg-obsidian border border-white/10 flex justify-between"><span class="text-slate-400">user_id</span><span class="text-white">${u.id}</span></div>
+            <div class="p-3 rounded-xl bg-obsidian border border-white/10 flex justify-between"><span class="text-slate-400">subscription_tier</span><span class="${u.tier === 'pro' ? 'text-gold font-bold' : 'text-cyanx'}">${u.tier.toUpperCase()}</span></div>
+            <div class="p-3 rounded-xl bg-obsidian border border-white/10 flex justify-between"><span class="text-slate-400">quantum_compute</span><span class="text-emerald-400">${u.quantumEnabled}</span></div>
+            <div class="p-3 rounded-xl bg-obsidian border border-white/10 flex justify-between"><span class="text-slate-400">brand_authority_score</span><span class="text-white">${u.brandScore} pts</span></div>
+            <div class="p-3 rounded-xl bg-obsidian border border-white/10 flex justify-between"><span class="text-slate-400">equity_valuation_inr</span><span class="text-gold">₹${u.equityValuationINR.toLocaleString('en-IN')}</span></div>
+          </div>
+        `;
+        return;
+      }
+
+      if (activeDbTab === 'transactions') {
+        body.innerHTML = `
+          <div class="space-y-2.5">
+            ${dbState.transactions.map(tx => `
+              <div class="p-3 rounded-xl bg-obsidian border border-white/10 space-y-1">
+                <div class="flex justify-between">
+                  <span class="text-gold font-bold">${tx.txId}</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px]">${tx.status}</span>
+                </div>
+                <div class="flex justify-between text-slate-300">
+                  <span>${tx.plan}</span>
+                  <span class="font-bold text-white">₹${tx.amountINR}</span>
+                </div>
+                <div class="flex justify-between text-[11px] text-slate-500">
+                  <span>VPA: ${tx.vpa}</span>
+                  <span>Ref: ${tx.upiRef}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      if (activeDbTab === 'nodes') {
+        body.innerHTML = `
+          <div class="space-y-2.5">
+            ${dbState.nodes.map(n => `
+              <div class="p-3 rounded-xl bg-obsidian border border-white/10 flex items-center justify-between">
+                <div>
+                  <span class="text-cyanx font-bold">${n.id}</span> • <span class="text-white">${n.name}</span>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Zone: ${n.zone} • Latency: ${n.latency}</div>
+                </div>
+                <span class="px-2 py-0.5 rounded text-[10px] ${n.status === 'online' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400'}">${n.status.toUpperCase()}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function renderChatFeeds() {
+      const containers = ['embedded-chat-messages', 'drawer-chat-messages'];
+      containers.forEach(cid => {
+        const el = document.getElementById(cid);
+        if (!el) return;
+        el.innerHTML = dbState.chatHistory.map(msg => {
+          const isUser = msg.role === 'user';
+          const formattedText = msg.text
+            .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>')
+            .replace(/`(.*?)`/g, '<code class="px-1.5 py-0.5 rounded bg-black/40 text-cyanx font-mono text-xs">$1</code>')
+            .replace(/\n/g, '<br/>');
+
+          return `
+            <div class="flex flex-col ${isUser ? 'items-end' : 'items-start'}">
+              <div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed ${
+                isUser
+                  ? 'bg-gradient-to-r from-gold to-amber-500 text-obsidian font-medium'
+                  : 'bg-obsidian/90 border border-white/10 text-slate-200'
+              }">
+                ${formattedText}
+              </div>
+              <span class="text-[10px] font-mono text-slate-500 mt-1 px-1">${isUser ? 'You' : 'Xyell Core AI'} • ${msg.time}</span>
+            </div>
+          `;
+        }).join('');
+        el.scrollTop = el.scrollHeight;
+      });
+    }
+
+    function renderDashboard() {
+      const isPro = dbState.user.tier === 'pro';
+      const activeMode = isPro ? 'pro' : dashboardPreviewMode;
+
+      // Update Tier Preview Toggle Buttons
+      const btnFree = document.getElementById('btn-view-free');
+      const btnPro = document.getElementById('btn-view-pro');
+      if (activeMode === 'free') {
+        btnFree.className = 'px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition cursor-pointer bg-cyanx/20 text-cyanx border border-cyanx/30';
+        btnPro.className = 'px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition cursor-pointer text-slate-400 hover:text-gold';
+      } else {
+        btnPro.className = 'px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition cursor-pointer bg-gold/20 text-gold border border-gold/40';
+        btnFree.className = 'px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition cursor-pointer text-slate-400 hover:text-white';
+      }
+
+      // KPI Counters
+      const onlineCount = dbState.nodes.filter(n => n.status === 'online').length;
+      const capLabel = isPro ? '∞' : '3';
+      document.getElementById('kpi-nodes').textContent = `${onlineCount} / ${capLabel}`;
+      document.getElementById('hero-node-stat').textContent = `${onlineCount} / ${capLabel}`;
+      document.getElementById('kpi-nodes-sub').textContent = `${dbState.nodes.length} Provisioned`;
+      document.getElementById('node-limit-pill').textContent = isPro ? 'GoElite: Unlimited Nodes' : 'Free Limit: 3 Nodes';
+
+      document.getElementById('kpi-quantum').textContent = isPro ? '99.9%' : '94.8%';
+      document.getElementById('kpi-quantum-badge').textContent = isPro ? '128-Qubit Active' : 'Standard Coherent';
+      document.getElementById('kpi-brand').textContent = `${dbState.user.brandScore} pts`;
+
+      // Lock / Unlock GoElite Vault Card
+      const lockOverlay = document.getElementById('pro-lock-overlay');
+      const unlockedContent = document.getElementById('pro-unlocked-content');
+      const lockBadge = document.getElementById('pro-lock-badge');
+
+      if (isPro) {
+        lockOverlay.classList.add('hidden');
+        unlockedContent.classList.remove('hidden');
+        lockBadge.textContent = 'GOELITE ACTIVE';
+        lockBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      } else {
+        lockOverlay.classList.remove('hidden');
+        unlockedContent.classList.add('hidden');
+        lockBadge.textContent = 'UPGRADE REQUIRED';
+        lockBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-mono bg-amber-500/20 text-gold border border-gold/40';
+      }
+
+      // Render IoT Nodes Grid
+      const nodesGrid = document.getElementById('nodes-grid');
+      nodesGrid.innerHTML = dbState.nodes.map(node => {
+        const isOnline = node.status === 'online';
+        return `
+          <div class="p-4 rounded-2xl bg-obsidian/90 border ${isOnline ? 'border-cyanx/30' : 'border-white/10'} flex items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full ${isOnline ? 'bg-emerald-400' : 'bg-amber-400'}"></span>
+                <span class="font-mono text-xs font-bold text-cyanx">${node.id}</span>
+                <span class="text-[11px] font-mono text-slate-500">${node.latency}</span>
+              </div>
+              <p class="font-semibold text-sm text-white mt-1">${node.name}</p>
+              <p class="text-xs text-slate-400">${node.zone} • Load ${node.load}</p>
+            </div>
+            <button onclick="toggleNodeStatus('${node.id}')" class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold border transition cursor-pointer ${
+              isOnline
+                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/25'
+                : 'bg-white/5 text-slate-400 border-white/15 hover:text-white'
+            }">
+              ${isOnline ? 'ONLINE' : 'STANDBY'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderNavigationAndPricing() {
+      const isPro = dbState.user.tier === 'pro';
+      const badge = document.getElementById('nav-tier-badge');
+      const dot = document.getElementById('nav-tier-dot');
+      const label = document.getElementById('nav-tier-label');
+
+      if (isPro) {
+        badge.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-bold bg-gold/15 border border-gold text-gold shadow-gold-glow cursor-pointer';
+        dot.className = 'w-2 h-2 rounded-full bg-gold animate-ping';
+        label.textContent = 'GOELITE PRO';
+        document.getElementById('free-plan-status').textContent = 'INCLUDED';
+        document.getElementById('pro-plan-status').textContent = 'ACTIVE PLAN';
+        document.getElementById('btn-upgrade-upi-text').textContent = 'GoElite Pro Active ✓';
+        document.getElementById('btn-select-free').textContent = 'Downgrade to Free Explorer';
+      } else {
+        badge.className = 'flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-surfaceLight border border-white/15 text-slate-200 hover:border-gold/60 transition cursor-pointer';
+        dot.className = 'w-2 h-2 rounded-full bg-cyanx animate-pulse';
+        label.textContent = 'FREE EXPLORER';
+        document.getElementById('free-plan-status').textContent = 'CURRENT PLAN';
+        document.getElementById('pro-plan-status').textContent = 'INSTANT UPI UNLOCK';
+        document.getElementById('btn-select-free').textContent = 'Active on Free Explorer';
+        setBillingCycle(selectedBillingCycle);
+      }
+    }
+
+    function renderAllViews() {
+      renderNavigationAndPricing();
+      renderDashboard();
+      renderChatFeeds();
+      renderDbInspector();
+    }
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAllViews();
+      initTelemetryCanvas();
+    });
+  </script>
+</body>
+</html>
+```
